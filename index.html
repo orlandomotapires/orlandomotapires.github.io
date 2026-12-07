@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orlando Mota Pires</title>
-  <meta name="description" content="Orlando Mota Pires: computer engineer working on hybrid quantum–classical algorithms, high-performance computing and biosignals. Research, thesis, software and publications.">
+  <meta name="description" content="Orlando Mota Pires: computer engineer working on hybrid quantum–classical algorithms, high-performance computing and machine learning. Research, thesis, software and publications.">
   <link rel="canonical" href="https://orlandomotapires.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:url" content="https://orlandomotapires.github.io/">
   <meta property="og:title" content="Orlando Mota Pires">
-  <meta property="og:description" content="Research, thesis, software and publications on quantum computing, HPC and biosignals.">
+  <meta property="og:description" content="Research, thesis, software and publications on quantum computing, HPC and machine learning.">
   <meta property="og:image" content="https://orlandomotapires.github.io/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
       { "@type": "CollegeOrUniversity", "name": "Universidade Senai Cimatec" },
       { "@type": "CollegeOrUniversity", "name": "RWTH Aachen University" }
     ],
-    "knowsAbout": ["Quantum computing", "QAOA", "Quantum annealing", "High-performance computing", "Graph partitioning", "Biosignals"],
+    "knowsAbout": ["Quantum computing", "QAOA", "Quantum annealing", "High-performance computing", "Graph partitioning", "Machine learning"],
     "sameAs": [
       "https://github.com/orlandomotapires",
       "https://www.linkedin.com/in/orlando-mota-0360a5209/",
@@ -170,21 +170,49 @@
       border-radius: 2px;
     }
 
-    /* ---------- Intro ---------- */
+    /* ---------- Intro: who I am, beside the wall of my work ---------- */
     .intro {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
       column-gap: 2rem;
     }
+    /* Below 1200px the languages and tools sit under the links, and the wall
+       takes its own row under them. */
+    .intro .skills { grid-column: 2; }
+    .intro .wall-wrap { grid-column: 1 / -1; margin-top: 3rem; }
+    @media (min-width: 1200px) {
+      /* Padding keeps the wall's top row clear of the theme button. */
+      .intro { grid-template-columns: auto minmax(0, 1fr) minmax(0, 38rem); column-gap: 2.5rem; padding-top: 1.25rem; }
+      .intro .wall-wrap { grid-column: 3; grid-row: 1; margin-top: 0; }
+      /* Wide screens: one row across the text and the wall, a group per column. */
+      .intro .skills {
+        grid-column: 2 / 4;
+        grid-row: 2;
+        grid-template-columns: repeat(4, auto);
+        column-gap: 2.5rem;
+        max-width: none;
+        margin-top: 1.75rem;
+      }
+      .intro .skills > div { display: block; }
+      .intro .skills dt { font-size: 0.875rem; }
+    }
+    /* Narrower desktops: a smaller wall and name, so the name stays on one line. */
+    @media (min-width: 1200px) and (max-width: 1399px) {
+      .intro { grid-template-columns: auto minmax(0, 1fr) minmax(0, 34rem); }
+      .intro h1 { font-size: 3rem; }
+    }
 
-    /* Languages and tools: under the links, or in its own column on wide screens. */
+    /* Languages and tools, under the links: what a visitor scans for first.
+       A hairline sets it apart from the links above. */
     .skills {
-      grid-column: 2;
       display: grid;
       grid-template-columns: max-content minmax(0, 1fr);
-      gap: 0.65rem 1.5rem;
-      margin: 1.5rem 0 0;
+      gap: 0.3rem 1.25rem;
+      max-width: 44em;
+      margin: 1.1rem 0 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
       font-size: 0.9375rem;
       line-height: 1.45;
     }
@@ -192,16 +220,23 @@
     .skills dt { color: var(--muted); }
     .skills dd { margin: 0; }
 
-    /* Wide screens: the list gets its own column, sized so every row stays on one line. */
-    @media (min-width: 1400px) {
-      .intro { grid-template-columns: auto minmax(0, 1fr) max-content; column-gap: 2.5rem; }
-      .skills {
-        grid-column: 3;
-        margin: 0;
-        padding: 0.4rem 0 0.4rem 2rem;
-        border-left: 1px solid var(--rule);
-      }
-      .skills dd { white-space: nowrap; }
+    /* The three technologies a project used most. */
+    .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.55rem 0 0.1rem;
+      padding: 0;
+      list-style: none;
+    }
+    .tech li {
+      padding: 0.05rem 0.55rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: nowrap;
     }
 
     .portrait {
@@ -242,18 +277,9 @@
       list-style: none;
     }
 
-    /* ---------- Statement + wall ---------- */
-    .brickwork { margin-top: 3.5rem; }
-
-    .statement {
-      max-width: 30em;
-      margin: 0;
-      font-size: clamp(1.25rem, 2.4vw, 1.5rem);
-      font-style: italic;
-      line-height: 1.45;
-    }
-
-    .wall-wrap { margin-top: 2rem; }
+    /* ---------- Wall ---------- */
+    /* Positioned so the "Why a wall?" text opens across the wall's width. */
+    .wall-wrap { position: relative; }
 
     .wall {
       --per: 5;
@@ -335,16 +361,25 @@
       from { opacity: 0; transform: translateY(-12px); }
     }
 
+    /* Legend on the left, "Why a wall?" on the right. */
+    .wall-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.3rem 1.1rem;
+      margin-top: 0.7rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
     .wall-legend {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.3rem 1.1rem;
-      margin: 0.7rem 0 0;
+      margin: 0;
       padding: 0;
       list-style: none;
-      color: var(--muted);
-      font-size: 0.9375rem;
     }
     .wall-legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
     .swatch {
@@ -359,15 +394,6 @@
 
     @media (min-width: 1200px) {
       .wall { --per: 4; }
-      /* The statement and the wall side by side, resting on the same line. */
-      .brickwork {
-        display: grid;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        column-gap: 4.5rem;
-        align-items: end;
-      }
-      .wall-wrap { width: 85%; margin: 0 0 0 auto; }
-      .statement { padding-bottom: 2.6rem; }
     }
 
     /* ---------- Sections ---------- */
@@ -402,31 +428,30 @@
     .featured .shot { margin: 0; }
     .shot.on-white { background: #FFFFFF; }
 
-    /* Research | Publications | Teaching, education and skills */
-    .columns {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      row-gap: 4rem;
-      margin-top: 4.5rem;
-    }
-    @media (max-width: 899px), (min-width: 1200px) {
-      .col-c > section + section { margin-top: 3.5rem; }
-    }
+    /* Research, Publications, Education, Languages and tools, Teaching:
+       one full-width band each, one under the other. */
+    .columns { margin-top: 4.5rem; }
+    .columns section + section,
+    .col + .col { margin-top: 4rem; }
+    /* Wider screens: the entries of a band sit side by side, 2 then 3 per row,
+       each topped by a hairline so the rows stay apart. */
     @media (min-width: 900px) {
-      .columns {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 3.5rem;
-      }
-      .col-c {
-        grid-column: 1 / -1;
+      .columns section {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 3.5rem;
+        row-gap: 1.25rem;
+        align-items: start;
+      }
+      .columns section > h2 { grid-column: 1 / -1; }
+      .columns .entry {
+        border-top: 1px solid var(--rule);
+        border-radius: 0 0 4px 4px;
+        padding-top: 0.9rem;
       }
     }
     @media (min-width: 1200px) {
-      .columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .col-c { grid-column: auto; display: block; }
+      .columns section { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     /* ---------- Entries ---------- */
@@ -473,6 +498,13 @@
     .org, .meta { color: var(--muted); }
     .what p { margin: 0.2rem 0 0; }
     .what .org { margin-top: 0; }
+    /* The headline result of a featured entry: in ink, marked by a rule. */
+    .what .result {
+      margin-top: 0.5rem;
+      padding-left: 0.75rem;
+      border-left: 3px solid var(--accent);
+      font-weight: 600;
+    }
     .authors { font-size: 0.9375rem; }
     .authors strong { font-weight: 600; }
 
@@ -515,6 +547,27 @@
       font-style: normal;
       font-weight: 600;
       vertical-align: baseline;
+    }
+    /* "Why a wall?" under the wall: plain text with a dotted underline. */
+    .more-btn.why-btn {
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 2px;
+      color: var(--muted);
+      font-size: 1em;
+      font-weight: 400;
+      vertical-align: baseline;
+      text-decoration: underline dotted;
+      text-underline-offset: 0.2em;
+    }
+    .more-btn.why-btn:hover, .more.open .more-btn.why-btn { color: var(--accent); }
+    .why .more-text {
+      font-size: 1.0625rem;
+      font-style: italic;
+      line-height: 1.55;
     }
     .more-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .more-text {
@@ -581,10 +634,10 @@
       main { padding: 3.5rem 1rem 2rem; }
       .theme-toggle { top: 1rem; right: 1rem; }
       .intro { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
-      .skills { grid-column: 1; margin-top: 0; grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .intro .wall-wrap { margin-top: 1rem; }
+      .intro .skills { grid-column: 1; margin-top: 0; grid-template-columns: minmax(0, 1fr); gap: 0; }
       .skills dd { margin-bottom: 0.7rem; }
       .portrait { width: 88px; height: 88px; }
-      .brickwork { margin-top: 3rem; }
       .wall { --per: 3; --gap: 4px; }
       .brick { font-size: 0.7rem; height: 4.4rem; padding: 0.35rem 0.4rem; }
       .brick.plain { padding: 0; }
@@ -611,38 +664,39 @@
       <img class="portrait" src="assets/img/profile-square.jpg" width="112" height="112" alt="Portrait of Orlando Mota Pires">
       <div class="intro-text">
         <h1>Orlando Mota Pires</h1>
-        <p class="role">Computer engineer working on hybrid quantum–classical algorithms, high-performance computing and biosignals.</p>
+        <p class="role">Computer engineer working on hybrid quantum–classical algorithms, high-performance computing and machine learning.</p>
         <p class="seeking">I’m looking for a research position in quantum computing, and to continue my studies in a master’s programme.</p>
         <ul class="links">
           <li><a href="assets/pdf/CV-OrlandoMota.pdf">CV (PDF)</a></li>
           <li><a href="https://github.com/orlandomotapires">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/orlando-mota-0360a5209/">LinkedIn</a></li>
-          <li><a href="http://lattes.cnpq.br/3947473564013190">Lattes</a></li>
+          <li><a href="https://lattes.cnpq.br/3947473564013190">Lattes</a></li>
         </ul>
       </div>
+
       <dl class="skills" aria-label="Languages and tools">
         <div><dt>Languages</dt><dd>Portuguese (native), English (C1), German (B2)</dd></div>
-        <div><dt>Programming</dt><dd>Python, C++, DPC++ / SYCL, Qiskit, PennyLane</dd></div>
+        <div><dt>Programming</dt><dd>Python, C++, CUDA, DPC++ / SYCL, TypeScript, Qiskit, PennyLane</dd></div>
         <div><dt>Quantum</dt><dd>QAOA, quantum annealing, D-Wave, QLM</dd></div>
         <div><dt>Tools</dt><dd>Git, Docker, Linux</dd></div>
       </dl>
-    </header>
-
-    <div class="brickwork">
-      <p class="statement">I’m passionate about computing, physics and understanding the mysteries of the universe. I hope that one day I’ll contribute my own brick to the monumental wall of knowledge that humanity has been building since ancient times.</p>
 
       <div class="wall-wrap">
         <!-- Built by the script at the bottom from every element marked data-brick:
              data-kind (paper, thesis, software), data-date (YYYY-MM, for order),
              data-short (brick label) and optionally data-title (tooltip). -->
         <nav class="wall" id="wall" aria-label="My work so far, oldest at the bottom" hidden></nav>
-        <ul class="wall-legend" id="wall-legend" hidden>
-          <li><span class="swatch paper"></span>Paper</li>
-          <li><span class="swatch thesis"></span>Thesis</li>
-          <li><span class="swatch software"></span>Software</li>
-        </ul>
+        <div class="wall-foot">
+          <ul class="wall-legend" id="wall-legend" hidden>
+            <li><span class="swatch paper"></span>Paper</li>
+            <li><span class="swatch thesis"></span>Thesis</li>
+            <li><span class="swatch software"></span>Software</li>
+          </ul>
+          <!-- The statement behind the wall, shown on hover, focus or tap. -->
+          <span class="more why"><button type="button" class="more-btn why-btn" aria-expanded="false">Why a wall?</button><span class="more-text">I’m passionate about computing, physics and understanding the mysteries of the universe. I hope that one day I’ll contribute my own brick to the monumental wall of knowledge that humanity has been building since ancient times.</span></span>
+        </div>
       </div>
-    </div>
+    </header>
 
     <section class="featured" aria-labelledby="featured-heading">
       <h2 id="featured-heading">Thesis and software</h2>
@@ -655,8 +709,10 @@
           </div>
           <div class="when">2026</div>
           <div class="what">
-            <h3>Hybrid Quantum-Classical Graph Partitioning Algorithm for Domain Decomposition <span class="more"><button type="button" class="more-btn" aria-expanded="false" aria-label="About: Hybrid Quantum-Classical Graph Partitioning Algorithm for Domain Decomposition">i</button><span class="more-text">A method and implementation for partitioning simulation domains with a hybrid quantum–classical algorithm, applied to manufacturing simulations at Fraunhofer IPT. On the first of two ANSYS blade models, the best run cut the worst-case number of solver iterations by about 64%. On the denser second model, the cut was 1.2%.</span></span></h3>
+            <h3>Hybrid Quantum-Classical Graph Partitioning Algorithm for Domain Decomposition <span class="more"><button type="button" class="more-btn" aria-expanded="false" aria-label="About: Hybrid Quantum-Classical Graph Partitioning Algorithm for Domain Decomposition">i</button><span class="more-text">A method and implementation for partitioning simulation domains with a hybrid quantum–classical algorithm, applied to manufacturing simulations at Fraunhofer IPT. On the denser second of the two ANSYS blade models, the cut was 1.2%.</span></span></h3>
             <p class="org">Bachelor’s thesis, Universidade Senai Cimatec. Supervised by MSc. Stefan Schröder and Dr. Anderson Buarque.</p>
+            <p class="result">On an ANSYS blade model, the best run cut the worst-case number of solver iterations by about 64%.</p>
+            <ul class="tech" aria-label="Technologies"><li>PennyLane</li><li>D-Wave Ocean</li><li>METIS</li></ul>
             <ul class="refs">
               <li><a href="assets/pdf/Hybrid_Quantum_Classical_Graph_Partitioning_Algorithm_for_Domain_Decomposition.pdf">Thesis (PDF, 4.6 MB)</a></li>
               <li><a href="#hdd-studio">The software: HDD Studio</a></li>
@@ -680,6 +736,7 @@
           <div class="what">
             <h3>HDD Studio <span class="more"><button type="button" class="more-btn" aria-expanded="false" aria-label="About: HDD Studio">i</button><span class="more-text">A desktop app and command-line tool that reorders any square sparse matrix into diagonal blocks, by partitioning its graph with METIS, quantum annealing or QAOA, locally or on D-Wave and QLM quantum hardware.</span></span></h3>
             <p class="org">Hybrid domain decomposition, the software behind my thesis</p>
+            <ul class="tech" aria-label="Technologies"><li>Python</li><li>PySide6 (Qt)</li><li>NetworkX</li></ul>
             <ul class="refs">
               <li><a href="https://github.com/orlandomotapires/hybrid_domain_decomposition">Code on GitHub</a></li>
             </ul>
@@ -702,6 +759,7 @@
           <div class="what">
             <h3>Ket Lab <span class="more"><button type="button" class="more-btn" aria-expanded="false" aria-label="About: Ket Lab">i</button><span class="more-text">Write Qiskit or PennyLane code and watch the quantum state change line by line. 53 lessons in 7 tracks take you from a single qubit to quantum annealing, with nothing to install.</span></span></h3>
             <p class="org">A quantum computing course that runs in the browser</p>
+            <ul class="tech" aria-label="Technologies"><li>React + TypeScript</li><li>Qiskit</li><li>PennyLane</li></ul>
             <ul class="refs">
               <li><a href="https://orlandomotapires.github.io/ket-lab/">Open Ket Lab</a></li>
               <li><a href="https://github.com/orlandomotapires/ket-lab">Code on GitHub</a></li>
@@ -712,6 +770,47 @@
     </section>
 
     <div class="columns">
+      <div class="col col-edu">
+        <section aria-labelledby="education">
+          <h2 id="education">Education</h2>
+
+          <article class="entry" id="degree">
+            <div class="when">2021 – 2026</div>
+            <div class="what">
+              <h3>Bachelor’s in Computer Engineering</h3>
+              <p class="org">Universidade Senai Cimatec, Salvador. <span class="nowrap">GPA 8.58 / 10</span>.</p>
+            </div>
+          </article>
+
+          <article class="entry" id="rwth">
+            <div class="when">2024 – 2026</div>
+            <div class="what">
+              <h3>Exchange student</h3>
+              <p class="org">RWTH Aachen University, Germany</p>
+            </div>
+          </article>
+
+          <article class="entry" id="juelich">
+            <div class="when">2025</div>
+            <div class="what">
+              <h3>JUNIQ-EPIQ Summer School on Quantum Computing <span class="more"><button type="button" class="more-btn" aria-expanded="false" aria-label="About: JUNIQ-EPIQ Summer School on Quantum Computing">i</button><span class="more-text">Solved max-cut and travelling salesman problems on gate-based quantum devices and quantum annealers.</span></span></h3>
+              <p class="org">Jülich Supercomputing Centre, Germany</p>
+              <ul class="refs">
+                <li><a href="assets/pdf/Teilnahmebest%C3%A4tigung%20Mota%20Pires.pdf">Certificate (PDF)</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="when">2014 – 2020</div>
+            <div class="what">
+              <h3>High school diploma</h3>
+              <p class="org">Colégio Cândido Portinari, Salvador</p>
+            </div>
+          </article>
+        </section>
+      </div>
+
       <div class="col col-a">
         <section aria-labelledby="research">
           <h2 id="research">Research</h2>
@@ -739,6 +838,7 @@
             <div class="what">
               <h3>Research assistant <span class="more"><button type="button" class="more-btn" aria-expanded="false" aria-label="About: Research assistant">i</button><span class="more-text">Modelled EEG time series with Detrended Fluctuation Analysis to identify the pre-ictal (pre-seizure) state in patients with epilepsy.</span></span></h3>
               <p class="org">Senai Cimatec, Salvador</p>
+              <ul class="tech" aria-label="Technologies"><li>Python</li><li>NumPy + pandas</li><li>Origin</li></ul>
               <ul class="refs">
                 <li><a href="#p-enmc">Paper (ENMC 2025)</a></li>
                 <li><a href="https://github.com/orlandomotapires/Seizures-analysis">Code on GitHub</a></li>
@@ -751,6 +851,7 @@
             <div class="what">
               <h3>Research assistant <span class="more"><button type="button" class="more-btn" aria-expanded="false" aria-label="About: Research assistant">i</button><span class="more-text">Tuned a CPU-based stencil computation with Data Parallel C++ (DPC++) on several devices, and co-wrote introductory Python notebooks on neural networks.</span></span></h3>
               <p class="org">Senai Cimatec HPC Center, Salvador</p>
+              <ul class="tech" aria-label="Technologies"><li>DPC++ / SYCL</li><li>C++</li><li>Intel DevCloud</li></ul>
               <ul class="refs">
                 <li><a href="#p-jbth-dpcpp">Paper (JBTH 2023)</a></li>
                 <li><a href="https://github.com/muriloboratto/AI-university-assignments">Notebooks on GitHub</a></li>
@@ -764,6 +865,7 @@
               <h3>HPC hackathon: Laplacian filter in CUDA</h3>
               <p class="org">Fundamentals of Parallel Programming course, Senai Cimatec, Salvador</p>
               <p>Wrote the CUDA kernels for one and two GPUs. On a 46340 × 46340 input, the GPU version ran 19.68× faster than the sequential code.</p>
+              <ul class="tech" aria-label="Technologies"><li>CUDA</li><li>NCCL</li><li>C</li></ul>
               <ul class="refs">
                 <li><a href="https://github.com/orlandomotapires/hackaton_fpp">Code on GitHub</a></li>
               </ul>
@@ -842,45 +944,6 @@
       </div>
 
       <div class="col col-c">
-        <section aria-labelledby="education">
-          <h2 id="education">Education</h2>
-
-          <article class="entry" id="degree">
-            <div class="when">2021 – 2026</div>
-            <div class="what">
-              <h3>Bachelor’s in Computer Engineering</h3>
-              <p class="org">Universidade Senai Cimatec, Salvador. <span class="nowrap">GPA 8.58 / 10</span>.</p>
-            </div>
-          </article>
-
-          <article class="entry" id="rwth">
-            <div class="when">2024 – 2026</div>
-            <div class="what">
-              <h3>Exchange student</h3>
-              <p class="org">RWTH Aachen University, Germany</p>
-            </div>
-          </article>
-
-          <article class="entry" id="juelich">
-            <div class="when">2025</div>
-            <div class="what">
-              <h3>JUNIQ-EPIQ Summer School on Quantum Computing <span class="more"><button type="button" class="more-btn" aria-expanded="false" aria-label="About: JUNIQ-EPIQ Summer School on Quantum Computing">i</button><span class="more-text">Solved max-cut and travelling salesman problems on gate-based quantum devices and quantum annealers.</span></span></h3>
-              <p class="org">Jülich Supercomputing Centre, Germany</p>
-              <ul class="refs">
-                <li><a href="assets/pdf/Teilnahmebest%C3%A4tigung%20Mota%20Pires.pdf">Certificate (PDF)</a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="entry">
-            <div class="when">2014 – 2020</div>
-            <div class="what">
-              <h3>High school diploma</h3>
-              <p class="org">Colégio Cândido Portinari, Salvador</p>
-            </div>
-          </article>
-        </section>
-
         <section aria-labelledby="teaching">
           <h2 id="teaching">Teaching and community</h2>
 
