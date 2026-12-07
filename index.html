@@ -428,30 +428,31 @@
     .featured .shot { margin: 0; }
     .shot.on-white { background: #FFFFFF; }
 
-    /* Research, Publications, Education, Languages and tools, Teaching:
-       one full-width band each, one under the other. */
-    .columns { margin-top: 4.5rem; }
-    .columns section + section,
-    .col + .col { margin-top: 4rem; }
-    /* Wider screens: the entries of a band sit side by side, 2 then 3 per row,
-       each topped by a hairline so the rows stay apart. */
+    /* Columns. Phones: Education, Research, Publications, Teaching, in source order.
+       900px: Education | Teaching, then Research | Publications.
+       1200px: Education over Teaching | Research | Publications. */
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 4rem;
+      margin-top: 4.5rem;
+      align-items: start;
+    }
     @media (min-width: 900px) {
-      .columns section {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 3.5rem;
-        row-gap: 1.25rem;
-        align-items: start;
-      }
-      .columns section > h2 { grid-column: 1 / -1; }
-      .columns .entry {
-        border-top: 1px solid var(--rule);
-        border-radius: 0 0 4px 4px;
-        padding-top: 0.9rem;
-      }
+      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.5rem; }
+      .col-edu { grid-column: 1; grid-row: 1; }
+      .col-c { grid-column: 2; grid-row: 1; }
+      .col-a { grid-column: 1; grid-row: 2; }
+      .col-b { grid-column: 2; grid-row: 2; }
     }
     @media (min-width: 1200px) {
-      .columns section { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      /* The second row is flexible, so the tall Research and Publications
+         columns stretch it and Teaching stays right under Education. */
+      .columns { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; row-gap: 3.5rem; }
+      .col-edu { grid-column: 1; grid-row: 1; }
+      .col-c { grid-column: 1; grid-row: 2; }
+      .col-a { grid-column: 2; grid-row: 1 / span 2; }
+      .col-b { grid-column: 3; grid-row: 1 / span 2; }
     }
 
     /* ---------- Entries ---------- */
@@ -498,13 +499,6 @@
     .org, .meta { color: var(--muted); }
     .what p { margin: 0.2rem 0 0; }
     .what .org { margin-top: 0; }
-    /* The headline result of a featured entry: in ink, marked by a rule. */
-    .what .result {
-      margin-top: 0.5rem;
-      padding-left: 0.75rem;
-      border-left: 3px solid var(--accent);
-      font-weight: 600;
-    }
     .authors { font-size: 0.9375rem; }
     .authors strong { font-weight: 600; }
 
@@ -711,9 +705,7 @@
           <div class="what">
             <h3>Hybrid Quantum-Classical Graph Partitioning Algorithm for Domain Decomposition</h3>
             <p class="org">Bachelor’s thesis, Universidade Senai Cimatec. Supervised by MSc. Stefan Schröder and Dr. Anderson Buarque.</p>
-            <p>A method and implementation for partitioning simulation domains with a hybrid quantum–classical algorithm, applied to manufacturing simulations at Fraunhofer IPT.</p>
-            <p class="result">On the first of two ANSYS blade models, the best run cut the worst-case number of solver iterations by about 64%; on the denser second model, by 1.2%.</p>
-            <ul class="tech" aria-label="Technologies"><li>PennyLane</li><li>D-Wave Ocean</li><li>METIS</li></ul>
+            <p>A method and implementation for partitioning simulation domains with a hybrid quantum–classical algorithm, applied to manufacturing simulations at Fraunhofer IPT.</p>            <ul class="tech" aria-label="Technologies"><li>PennyLane</li><li>D-Wave Ocean</li><li>METIS</li></ul>
             <ul class="refs">
               <li><a href="assets/pdf/Hybrid_Quantum_Classical_Graph_Partitioning_Algorithm_for_Domain_Decomposition.pdf">Thesis (PDF, 4.6 MB)</a></li>
               <li><a href="#hdd-studio">The software: HDD Studio</a></li>
