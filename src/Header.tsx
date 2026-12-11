@@ -11,7 +11,7 @@ export function Header() {
       <div className="intro-text">
         <h1>Orlando Mota Pires</h1>
         <p className="role">Computer engineer working on hybrid quantum–classical algorithms, high-performance computing and machine learning.</p>
-        <p className="seeking">I’m looking for a research position in quantum computing, and to continue my studies in a master’s programme.</p>
+        <p className="seeking">I’m looking for a research position in quantum computing, machine learning or agentic AI solutions, and to continue my studies in a master’s programme.</p>
         <ul className="links">
           <li><Contact /></li>
           <li><a href={CV}>CV (PDF)</a></li>
