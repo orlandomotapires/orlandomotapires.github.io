@@ -271,11 +271,54 @@
     .links {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 0.25rem 1.25rem;
       margin: 0.75rem 0 0;
       padding: 0;
       list-style: none;
     }
+    /* "Contact me": the one filled button on the page, the first thing to act on.
+       Accent and paper swap with the theme, so it keeps its contrast in both.
+       It opens a panel with the address, a copy button and a ready-made email. */
+    .more.contact { position: relative; display: inline-block; }
+    .more-btn.contact-btn {
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0.3rem 1rem;
+      border: 0;
+      border-radius: 4px;
+      background: var(--accent);
+      color: var(--paper);
+      font-size: 1em;
+      font-style: normal;
+      font-weight: 600;
+      line-height: inherit;
+      vertical-align: baseline;
+    }
+    .more-btn.contact-btn:hover,
+    .more.open .more-btn.contact-btn { color: var(--paper); filter: brightness(1.1); }
+    .more-btn.contact-btn:focus-visible { outline-offset: 3px; }
+    .contact-panel {
+      right: auto;
+      width: max-content;
+      max-width: min(24rem, calc(100vw - 2rem));
+    }
+    .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+    .contact-address { font-weight: 600; user-select: all; }
+    .contact-copy {
+      padding: 0.1rem 0.6rem;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .contact-copy:hover { border-color: var(--muted); }
+    .contact-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .contact-write { display: inline-block; margin-top: 0.5rem; }
 
     /* ---------- Wall ---------- */
     /* Positioned so the "Why a wall?" text opens across the wall's width. */
@@ -661,6 +704,10 @@
         <p class="role">Computer engineer working on hybrid quantum–classical algorithms, high-performance computing and machine learning.</p>
         <p class="seeking">I’m looking for a research position in quantum computing, and to continue my studies in a master’s programme.</p>
         <ul class="links">
+          <!-- A panel with the address (to read or copy) and a ready-made email.
+               The script at the bottom fills in the address; without
+               JavaScript the panel offers LinkedIn instead. -->
+          <li><span class="more contact"><button type="button" class="more-btn contact-btn" aria-expanded="false">Contact me</button><span class="more-text contact-panel"><span class="contact-row"><span class="contact-address" id="contact-address">Message me on LinkedIn</span><button type="button" class="contact-copy" id="contact-copy" hidden>Copy</button></span><a class="contact-write" id="contact-write" href="https://www.linkedin.com/in/orlando-mota-0360a5209/">Open LinkedIn</a></span></span></li>
           <li><a href="assets/pdf/CV-OrlandoMota.pdf">CV (PDF)</a></li>
           <li><a href="https://github.com/orlandomotapires">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/orlando-mota-0360a5209/">LinkedIn</a></li>
@@ -984,6 +1031,35 @@
       <p>Find me on <a href="https://www.linkedin.com/in/orlando-mota-0360a5209/">LinkedIn</a> or <a href="https://github.com/orlandomotapires">GitHub</a>, or download my <a href="assets/pdf/CV-OrlandoMota.pdf">CV</a>.</p>
     </footer>
   </main>
+
+  <script>
+    // "Contact me": fills in the panel here, building the address in pieces so
+    // it is not written out in the page for simple scrapers. The subject and
+    // text of the ready-made email are a starting point the visitor can edit.
+    (function () {
+      var address = ['orlandomota', '2002'].join('') + '@' + ['gmail', 'com'].join('.');
+      var subject = 'Contact via your website';
+      var body = 'Hello Orlando,\n\nI came across your website and would like to get in touch about \n\nBest regards,\n';
+
+      document.getElementById('contact-address').textContent = address;
+
+      var write = document.getElementById('contact-write');
+      write.textContent = 'Write an email';
+      write.href = 'mailto:' + address +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+      var copy = document.getElementById('contact-copy');
+      if (!navigator.clipboard) return;   // the address can still be selected by hand
+      copy.hidden = false;
+      copy.addEventListener('click', function () {
+        navigator.clipboard.writeText(address).then(function () {
+          copy.textContent = 'Copied';
+          setTimeout(function () { copy.textContent = 'Copy'; }, 2000);
+        });
+      });
+    })();
+  </script>
 
   <script>
     // Theme button: switches between light and dark and remembers the choice.
