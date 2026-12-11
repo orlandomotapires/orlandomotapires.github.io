@@ -1,0 +1,791 @@
+:root {
+  --paper: #FBFBF9;
+  --ink: #1B2433;
+  --muted: #5D6573;
+  --rule: #C9D0DA;
+  --accent: #2F5DA8;
+  --mark: #EAF0FA;
+
+  /* Brick kinds */
+  --brick-paper: #DCE5F3;
+  --brick-software: #AFC4E8;
+  --brick-thesis: #2F5DA8;
+  --brick-thesis-ink: #FFFFFF;
+  --brick-hover: #C3D3EE;
+  --brick-plain: #E9EDF3;
+  --mortar: #C3CBD7;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Theme: follows the system unless the visitor picks one with the button,
+   which sets data-theme on <html>. The dark values are repeated for both cases. */
+:root { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #141A23;
+    --ink: #E4E8EE;
+    --muted: #9AA3B1;
+    --rule: #3A4556;
+    --accent: #8FB1EA;
+    --mark: #1C2738;
+
+    --brick-paper: #24324A;
+    --brick-software: #3A5280;
+    --brick-thesis: #8FB1EA;
+    --brick-thesis-ink: #141A23;
+    --brick-hover: #30446A;
+    --brick-plain: #1D2534;
+    --mortar: #0B0F15;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141A23;
+  --ink: #E4E8EE;
+  --muted: #9AA3B1;
+  --rule: #3A4556;
+  --accent: #8FB1EA;
+  --mark: #1C2738;
+
+  --brick-paper: #24324A;
+  --brick-software: #3A5280;
+  --brick-thesis: #8FB1EA;
+  --brick-thesis-ink: #141A23;
+  --brick-hover: #30446A;
+  --brick-plain: #1D2534;
+  --mortar: #0B0F15;
+}
+
+/* Images with a light and a dark version. */
+.only-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .only-dark { display: block; }
+  :root:not([data-theme="light"]) .only-light { display: none; }
+}
+:root[data-theme="dark"] .only-dark { display: block; }
+:root[data-theme="dark"] .only-light { display: none; }
+
+.theme-toggle {
+  position: absolute;
+  top: 1.5rem;
+  right: clamp(1.5rem, 5vw, 5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--muted); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 0.95rem; height: 0.95rem; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-optical-sizing: auto;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Wide frame with generous side padding; columns inside keep lines short. */
+main {
+  position: relative;
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: 4.5rem clamp(1.5rem, 5vw, 5rem) 3rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ---------- Intro: who I am, beside the wall of my work ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 2rem;
+}
+/* Below 1200px the languages and tools sit under the links, and the wall
+   takes its own row under them. */
+.intro .skills { grid-column: 2; }
+.intro .wall-wrap { grid-column: 1 / -1; margin-top: 3rem; }
+@media (min-width: 1200px) {
+  /* Padding keeps the wall's top row clear of the theme button. */
+  .intro { grid-template-columns: auto minmax(0, 1fr) minmax(0, 38rem); column-gap: 2.5rem; padding-top: 1.25rem; }
+  .intro .wall-wrap { grid-column: 3; grid-row: 1; margin-top: 0; }
+  /* Wide screens: one row across the text and the wall, a group per column. */
+  .intro .skills {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    grid-template-columns: repeat(4, auto);
+    column-gap: 2.5rem;
+    max-width: none;
+    margin-top: 1.75rem;
+  }
+  .intro .skills > div { display: block; }
+  .intro .skills dt { font-size: 0.875rem; }
+}
+/* Narrower desktops: a smaller wall and name, so the name stays on one line. */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .intro { grid-template-columns: auto minmax(0, 1fr) minmax(0, 34rem); }
+  .intro h1 { font-size: 3rem; }
+}
+
+/* Languages and tools, under the links: what a visitor scans for first.
+   A hairline sets it apart from the links above. */
+.skills {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.3rem 1.25rem;
+  max-width: 44em;
+  margin: 1.1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.skills > div { display: contents; }
+.skills dt { color: var(--muted); }
+.skills dd { margin: 0; }
+
+/* A skill that entries use: reads as text with a dotted underline, and
+   highlights those entries when picked. */
+.skill {
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+.skill:hover { color: var(--accent); text-decoration-color: currentColor; }
+.skill[aria-pressed="true"] { color: var(--accent); text-decoration: underline solid currentColor; text-decoration-thickness: 2px; }
+.skill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The three technologies a project used most; each one filters the page. */
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.55rem 0 0.1rem;
+  padding: 0;
+  list-style: none;
+}
+.tech .tag {
+  padding: 0.05rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.tech .tag:hover { border-color: var(--accent); color: var(--accent); }
+.tech .tag[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--paper); }
+.tech .tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.portrait {
+  flex: none;
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.role {
+  max-width: 44em;
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+/* What I'm looking for: in ink, so it reads before the muted role line ends. */
+.seeking {
+  max-width: 44em;
+  margin: 0.35rem 0 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* "Contact me": the one filled button on the page, the first thing to act on.
+   Accent and paper swap with the theme, so it keeps its contrast in both.
+   It opens a panel with the address, a copy button and a ready-made email. */
+.more.contact { position: relative; display: inline-block; }
+.more-btn.contact-btn {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.3rem 1rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--paper);
+  font-size: 1em;
+  font-style: normal;
+  font-weight: 600;
+  line-height: inherit;
+  vertical-align: baseline;
+}
+.more-btn.contact-btn:hover,
+.more.open .more-btn.contact-btn { color: var(--paper); filter: brightness(1.1); }
+.more-btn.contact-btn:focus-visible { outline-offset: 3px; }
+.contact-panel {
+  right: auto;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 2rem));
+}
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.contact-address { font-weight: 600; user-select: all; }
+.contact-copy {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.contact-copy:hover { border-color: var(--muted); }
+.contact-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.contact-write { display: inline-block; margin-top: 0.5rem; }
+
+/* ---------- Wall ---------- */
+/* Positioned so the "Why a wall?" text and the brick card open across the wall's width. */
+.wall-wrap { position: relative; }
+
+.wall {
+  --per: 5;
+  --gap: 5px;
+  /* Sized so a full row (per bricks + a half brick) exactly fills the width. */
+  --w: calc((100% - (var(--per) - 0.5) * var(--gap)) / (var(--per) + 0.5));
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  /* Room for the mortar ring around the outer bricks. */
+  padding: 0 calc(var(--gap) / 2) calc(var(--gap) / 2);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Rows stay full width: brick widths are a % of the row. */
+.wall-row { display: flex; gap: var(--gap); }
+.wall-row.offset > :first-child { margin-left: calc(var(--w) / 2 + var(--gap) / 2); }
+
+.brick {
+  position: relative;
+  flex: 0 0 var(--w);
+  min-width: 0;
+  height: 4.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.4rem 0.65rem 0.45rem;
+  background: var(--brick-paper);
+  /* Square corners and a ring of mortar: the rings of neighbouring bricks
+     meet in the gaps, so the wall reads as one mass instead of loose boxes. */
+  box-shadow:
+    0 0 0 calc(var(--gap) / 2) var(--mortar),
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 -2px 0 rgb(0 0 0 / 0.14);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.15s ease, opacity 0.25s ease;
+}
+a.brick:hover { background: var(--brick-hover); }
+a.brick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; }
+
+.brick-year {
+  color: var(--muted);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.brick-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 600;
+}
+
+.brick.software { background: var(--brick-software); }
+.brick.software .brick-year { color: var(--ink); opacity: 0.75; }
+
+.brick.thesis { background: var(--brick-thesis); color: var(--brick-thesis-ink); }
+.brick.thesis .brick-year { color: inherit; opacity: 0.8; }
+.brick.thesis:hover { filter: brightness(1.08); }
+
+/* The brick whose card is open. */
+a.brick.active:not(.thesis) { background: var(--brick-hover); }
+a.brick.thesis.active { filter: brightness(1.08); }
+
+/* Bricks for work that doesn't use the picked technology. */
+.brick.dim { opacity: 0.28; }
+
+/* Half bricks that square off the ends of the rows. */
+.brick.plain {
+  flex-basis: calc(var(--w) / 2 - var(--gap) / 2);
+  padding: 0;
+  background: var(--brick-plain);
+}
+
+.brick.next {
+  background: transparent;
+  border: 1.5px dashed var(--rule);
+  box-shadow: none;
+}
+
+.wall.laying .brick {
+  animation: lay 0.4s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 55ms + 150ms);
+}
+@keyframes lay {
+  from { opacity: 0; transform: translateY(-12px); }
+}
+
+/* Preview card under the wall: what a brick stands for. */
+.brick-card {
+  position: absolute;
+  z-index: 6;
+  width: min(20rem, 100%);
+  padding: 0.7rem 0.85rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.14);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  pointer-events: none;
+  animation: card-in 0.16s var(--ease-out);
+}
+.brick-card.pinned { pointer-events: auto; }
+.card-meta { color: var(--muted); font-size: 0.8125rem; }
+.card-title { margin: 0.1rem 0 0.25rem; font-weight: 600; }
+.brick-card p { margin: 0; color: var(--muted); }
+.brick-card a { display: inline-block; margin-top: 0.45rem; }
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+/* Legend on the left, "Why a wall?" on the right. */
+.wall-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.3rem 1.1rem;
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.wall-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wall-legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.swatch {
+  display: inline-block;
+  width: 1.15rem;
+  height: 0.7rem;
+  border-radius: 2px;
+}
+.swatch.paper { background: var(--brick-paper); }
+.swatch.thesis { background: var(--brick-thesis); }
+.swatch.software { background: var(--brick-software); }
+
+@media (min-width: 1200px) {
+  .wall { --per: 4; }
+}
+
+/* ---------- Sections ---------- */
+h2 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.4rem;
+}
+
+.featured { margin-top: 5rem; }
+
+.featured .entries {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 3.5rem;
+}
+@media (min-width: 700px) {
+  .featured .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* With two columns, the thesis takes a full row and the two programs sit side by side. */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .featured #thesis { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .featured .entries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Side by side, the three pictures share one frame so they line up. */
+  .featured .shot { aspect-ratio: 16 / 10; object-fit: contain; }
+}
+/* The picture leads each entry, above the date and title. */
+.featured .media { grid-column: 1 / -1; margin-bottom: 0.9rem; }
+.featured .shot { margin: 0; }
+.shot.on-white { background: #FFFFFF; }
+
+/* Columns. Phones: Education, Research, Publications, Teaching, in source order.
+   900px: Education | Teaching, then Research | Publications.
+   1200px: Education over Teaching | Research | Publications. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 4rem;
+  margin-top: 4.5rem;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.5rem; }
+  .col-edu { grid-column: 1; grid-row: 1; }
+  .col-c { grid-column: 2; grid-row: 1; }
+  .col-a { grid-column: 1; grid-row: 2; }
+  .col-b { grid-column: 2; grid-row: 2; }
+}
+@media (min-width: 1200px) {
+  /* The second row is flexible, so the tall Research and Publications
+     columns stretch it and Teaching stays right under Education. */
+  .columns { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; row-gap: 3.5rem; }
+  .col-edu { grid-column: 1; grid-row: 1; }
+  .col-c { grid-column: 1; grid-row: 2; }
+  .col-a { grid-column: 2; grid-row: 1 / span 2; }
+  .col-b { grid-column: 3; grid-row: 1 / span 2; }
+}
+
+/* ---------- Entries ---------- */
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  margin: 0 -0.75rem;
+  padding: 0.8rem 0.75rem;
+  border-radius: 4px;
+  transition: opacity 0.25s ease, background-color 0.25s ease;
+}
+.entry:target { background: var(--mark); }
+@media (prefers-reduced-motion: no-preference) {
+  .entry:target { animation: mark 2.4s ease-out; }
+  @keyframes mark { from { background: var(--brick-hover); } }
+}
+/* Filtering by technology: matches get the mark, the rest fade. */
+.entry.hit { background: var(--mark); }
+.entry.dim { opacity: 0.35; }
+/* The entry whose brick is being previewed on the wall. */
+.entry.peek { background: var(--mark); box-shadow: inset 3px 0 0 var(--accent); }
+
+.when {
+  padding-bottom: 0.1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Mid widths: one column, date on the left. */
+@media (min-width: 560px) and (max-width: 899px) {
+  .entry { grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .when { padding: 0.15rem 0 0; font-size: 0.9375rem; }
+}
+
+@media (min-width: 900px) {
+  .entry { font-size: 1.0625rem; }
+}
+
+.what { max-width: 38em; }
+
+h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.org, .meta { color: var(--muted); }
+.what p { margin: 0.2rem 0 0; }
+.what .org { margin-top: 0; }
+.authors { font-size: 0.9375rem; }
+.authors strong { font-weight: 600; }
+
+/* Descriptions: two lines that open in place. */
+.desc {
+  margin-top: 0.2rem;
+  overflow: hidden;
+  transition: max-height 0.3s var(--ease-out);
+}
+.what .desc p { margin: 0; }
+.desc.clamped {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.desc-toggle {
+  margin: 0.1rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  justify-self: start;
+}
+.desc-toggle:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.desc-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Popovers (the "…" in author lists, "Why a wall?" and Contact me): shown on
+   hover or keyboard focus, and toggled by a tap or click. */
+.what { position: relative; }
+.more-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin-left: 0.15em;
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.75em;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: 0.15em;
+  cursor: pointer;
+}
+/* A larger invisible hit area for fingers. */
+.more-btn::after { content: ""; position: absolute; inset: -0.6rem; }
+.more-btn:hover, .more.open .more-btn { color: var(--accent); }
+/* In a shortened author list the "…" opens the full list. */
+.more-btn.dots {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 0.1em;
+  border: 0;
+  border-radius: 2px;
+  color: var(--accent);
+  font-size: 1em;
+  font-style: normal;
+  font-weight: 600;
+  vertical-align: baseline;
+}
+/* "Why a wall?" under the wall: plain text with a dotted underline. */
+.more-btn.why-btn {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  color: var(--muted);
+  font-size: 1em;
+  font-weight: 400;
+  vertical-align: baseline;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+.more-btn.why-btn:hover, .more.open .more-btn.why-btn { color: var(--accent); }
+.why .more-text {
+  font-size: 1.0625rem;
+  font-style: italic;
+  line-height: 1.55;
+}
+.more-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.more-text {
+  /* Block, so it opens on the line under its button. */
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.14);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  /* Hidden: fades and drops in when shown. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.16s ease, transform 0.16s var(--ease-out), visibility 0s linear 0.16s;
+}
+/* A transparent strip so the pointer can travel from the button to the text. */
+.more-text::before { content: ""; position: absolute; left: 0; right: 0; top: -0.5rem; height: 0.5rem; }
+.more:focus-within .more-text,
+.more.open .more-text {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+@media (hover: hover) {
+  .more:hover .more-text { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+}
+
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Figures drawn on white: tone them down so they don't glare in dark mode. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .shot.on-white { filter: brightness(0.86); }
+}
+:root[data-theme="dark"] .shot.on-white { filter: brightness(0.86); }
+
+.shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.85rem 0 0.15rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.nowrap { white-space: nowrap; }
+
+footer {
+  margin-top: 5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* Sections below the first screen fade in once, as they scroll into view. */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s var(--ease-out);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* What the page is highlighting, with a way back to everything. */
+.filter-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.45rem 0.5rem 0.45rem 1rem;
+  border-radius: 4px;
+  background: var(--ink);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.22);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 0.75rem);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-out), visibility 0s linear 0.2s;
+}
+.filter-bar.on { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
+.filter-bar strong { font-weight: 600; }
+.filter-bar button {
+  flex: none;
+  padding: 0.1rem 0.7rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.filter-bar button:hover { background: var(--paper); color: var(--ink); }
+.filter-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 559px) {
+  main { padding: 3.5rem 1rem 2rem; }
+  .theme-toggle { top: 1rem; right: 1rem; }
+  .intro { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+  .intro .wall-wrap { margin-top: 1rem; }
+  .intro .skills { grid-column: 1; margin-top: 0; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .skills dd { margin-bottom: 0.7rem; }
+  .portrait { width: 88px; height: 88px; }
+  .wall { --per: 3; --gap: 4px; }
+  .brick { font-size: 0.7rem; height: 4.4rem; padding: 0.35rem 0.4rem; }
+  .brick.plain { padding: 0; }
+  .brick-title { -webkit-line-clamp: 3; }
+  .entry { margin: 0 -0.5rem; padding: 0.75rem 0.5rem; }
+  .featured { margin-top: 3.5rem; }
+  .columns { margin-top: 3.5rem; row-gap: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall.laying .brick, .brick-card { animation: none; }
+  .brick, .entry, .desc, .more-text, .filter-bar, .tech .tag { transition: none; }
+}
